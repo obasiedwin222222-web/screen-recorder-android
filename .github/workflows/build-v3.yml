@@ -1,0 +1,78 @@
+name: Build Screen Record 3
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack project
+        run: |
+          mkdir -p src
+          unzip -q -o app-v3-separate.zip -d src
+          ls -la src
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build debug APK
+        id: build
+        continue-on-error: true
+        working-directory: src
+        run: |
+          set -o pipefail
+          gradle --no-daemon --stacktrace assembleDebug 2>&1 | tee ../build.log
+
+      - name: Name the APK
+        if: steps.build.outcome == 'success'
+        run: cp src/app/build/outputs/apk/debug/app-debug.apk ScreenRecord-3.apk
+
+      - name: Upload APK artifact
+        if: steps.build.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ScreenRecord-3-apk
+          path: ScreenRecord-3.apk
+
+      - name: Publish logs to a logs branch
+        if: always()
+        run: |
+          mkdir -p out
+          tail -n 300 build.log > out/build-tail.log || true
+          cd out
+          git init -q -b ci-logs-v3
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "CI logs for v3 at $GITHUB_SHA"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push -f origin ci-logs-v3
+
+      - name: Publish APK as its own GitHub release
+        if: steps.build.outcome == 'success'
+        run: |
+          gh release delete v3-notification-controls --cleanup-tag -y || true
+          gh release create v3-notification-controls ScreenRecord-3.apk \
+            --title "Screen Record 3 (hidden toolbar, notification controls)" \
+            --notes "Built from commit $GITHUB_SHA" \
+            --target "$GITHUB_SHA"
+
+      - name: Fail job if the build failed
+        if: steps.build.outcome == 'failure'
+        run: exit 1
