@@ -1,0 +1,23 @@
+import type { Bundle } from './types';
+import g01 from './g01/index';
+import g02 from './g02/index';
+import g03 from './g03/index';
+import g04 from './g04/index';
+import g05 from './g05/index';
+import g06 from './g06/index';
+import g07 from './g07/index';
+import g08 from './g08/index';
+import g09 from './g09/index';
+import g10 from './g10/index';
+import g11 from './g11/index';
+import g12 from './g12/index';
+import g13 from './g13/index';
+import g14 from './g14/index';
+import g15 from './g15/index';
+import g16 from './g16/index';
+import g17 from './g17/index';
+import g18 from './g18/index';
+import g19 from './g19/index';
+import g20 from './g20/index';
+
+export const allBundles: Bundle[] = [...g01, ...g02, ...g03, ...g04, ...g05, ...g06, ...g07, ...g08, ...g09, ...g10, ...g11, ...g12, ...g13, ...g14, ...g15, ...g16, ...g17, ...g18, ...g19, ...g20];

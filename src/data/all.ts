@@ -1,0 +1,25 @@
+import type { Category, Item } from './types';
+import c01 from './c01/index';
+import c02 from './c02/index';
+import c03 from './c03/index';
+import c04 from './c04/index';
+import c05 from './c05/index';
+import c06 from './c06/index';
+import c07 from './c07/index';
+import c08 from './c08/index';
+import c09 from './c09/index';
+import c10 from './c10/index';
+import c11 from './c11/index';
+import c12 from './c12/index';
+import c13 from './c13/index';
+import c14 from './c14/index';
+import c15 from './c15/index';
+import c16 from './c16/index';
+import c17 from './c17/index';
+import c18 from './c18/index';
+import c19 from './c19/index';
+import c20 from './c20/index';
+
+export const categories: Category[] = [c01, c02, c03, c04, c05, c06, c07, c08, c09, c10, c11, c12, c13, c14, c15, c16, c17, c18, c19, c20];
+export const categoryNames: string[] = categories.map((c) => c.name);
+export const allItems: Item[] = categories.flatMap((c) => c.items);

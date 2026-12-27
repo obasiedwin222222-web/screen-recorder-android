@@ -1,0 +1,29 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f5f6f8; color: #16202e; }
+.page { max-width: 960px; margin: 0 auto; padding: 16px 16px 110px; }
+.head h1 { margin: 8px 0 4px; font-size: 28px; }
+.head p { margin: 0 0 16px; color: #556070; }
+.check { padding: 14px 16px; border-radius: 12px; font-weight: 600; margin-bottom: 16px; }
+.check.good { background: #dcf5e4; color: #11592c; }
+.check.bad { background: #fde2e2; color: #8a1717; }
+.tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.tabs button { flex: 1; min-height: 44px; border: 1px solid #c5ccd6; border-radius: 10px; background: #fff; font-size: 16px; font-weight: 600; color: #16202e; }
+.tabs button[aria-pressed='true'] { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+.card s { color: #556070; font-size: 13px; }
+.search { display: block; margin-bottom: 14px; }
+.search span { display: block; font-size: 14px; margin-bottom: 6px; }
+.search input, .search select { width: 100%; padding: 12px; font-size: 16px; border: 1px solid #c5ccd6; border-radius: 10px; background: #fff; }
+.cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
+.cats button { white-space: nowrap; min-height: 40px; padding: 8px 14px; border: 1px solid #c5ccd6; background: #fff; border-radius: 20px; font-size: 14px; color: #16202e; }
+.cats button[aria-pressed='true'] { background: #16202e; color: #fff; border-color: #16202e; }
+.count { margin: 0 0 12px; color: #556070; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
+.card { background: #fff; border-radius: 12px; padding: 14px; border: 1px solid #e3e7ed; display: flex; flex-direction: column; gap: 6px; }
+.card small { color: #556070; }
+.card strong { font-size: 15px; }
+.card button { margin-top: auto; min-height: 40px; border: 0; border-radius: 8px; background: #1d4ed8; color: #fff; font-size: 14px; }
+.empty { padding: 32px; text-align: center; color: #556070; }
+.more { display: block; margin: 16px auto 0; min-height: 44px; padding: 10px 20px; border-radius: 10px; border: 1px solid #c5ccd6; background: #fff; font-size: 15px; color: #16202e; }
+.foot { margin-top: 28px; color: #556070; font-size: 14px; }
+.cart { position: fixed; left: 0; right: 0; bottom: 0; background: #16202e; color: #fff; padding: 14px 16px; display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+.cart button { min-height: 40px; padding: 8px 14px; border-radius: 8px; border: 1px solid #56657a; background: transparent; color: #fff; }
