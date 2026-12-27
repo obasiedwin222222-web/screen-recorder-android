@@ -1,0 +1,6 @@
+import type { Bundle } from '../types';
+import first from '../../data/c02/i05';
+import second from '../../data/c03/i03';
+
+const bundle: Bundle = { id: 'g02-05', items: [first, second], off: 15 };
+export default bundle;
